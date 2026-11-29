@@ -1,5 +1,5 @@
 {
-  "_nota": "Argomenti per materia. 'studiato' = default dedotto dagli appunti in 3/<materia>/*.tex (BD 9/10/2026: completi; AA aggiornato il 28/10/2026, IngSW il 18/11/2026); nella pagina puoi cambiarli con le checkbox. Una domanda entra nell'allenamento mirato solo se TUTTI i suoi argomenti sono studiati. Regex cercate nel testo della domanda (e nelle opzioni se la domanda da sola non basta).",
+  "_nota": "Argomenti per materia. 'studiato' = default dedotto dagli appunti in 3/<materia>/*.tex (BD 9/10/2026: completi; AA aggiornato il 29/11/2026, IngSW il 18/11/2026); nella pagina puoi cambiarli con le checkbox. Una domanda entra nell'allenamento mirato solo se TUTTI i suoi argomenti sono studiati. Regex cercate nel testo della domanda (e nelle opzioni se la domanda da sola non basta).",
   "ingegneria-del-software": [
     {
       "id": "uml-base",
@@ -278,7 +278,7 @@
     {
       "id": "self-supervised",
       "nome": "Apprendimento auto-supervisionato",
-      "studiato": false,
+      "studiato": true,
       "re": "auto-supervisionato|self-supervised"
     },
     {
@@ -390,11 +390,29 @@
       "re": "backprop|vanishing|chain rule|regola della catena|forward pass|backward pass|derivata della sigmoid"
     },
     {
-      "id": "reti",
-      "nome": "Reti neurali: training, CNN avanzate, architetture",
+      "id": "cnn",
+      "nome": "CNN: convoluzioni, stride, padding, campo recettivo, pooling, AlexNet/VGG/ResNet",
+      "studiato": true,
+      "re": "campo ric?e(t|c)tivo|receptive field|stride|padding|layer convolutiv|Conv[12]D|MaxPool|pooling|AlexNet|\\bVGG|ResNet|skip connection|connessioni residue|classifica\\w* (di |le |delle )?immagini|classificazione delle immagini"
+    },
+    {
+      "id": "lstm",
+      "nome": "RNN e LSTM",
+      "studiato": true,
+      "re": "LSTM|Long.Short Term|ricorrent|\\bRNN"
+    },
+    {
+      "id": "transformer",
+      "nome": "Attenzione e Transformer (appunti solo base: manca positional encoding)",
       "studiato": false,
-      "re": "autoencoder|\\bGAN|U-Net|transformer|LSTM|MaxPool|pooling|Inception|AlexNet|ResNet|stride|padding|campo ricettivo|optimizer|Keras|\\bloss\\b|skip|transposed|diffusion|IoU|IntersectionoverUnion|Intersection over|epoche|Adversarial|dropout|batch norm",
-      "re_opzioni": "clipping|momento|skip connection|dropout|\\bGAN|Adversarial|encoder-decoder|Diffusion|pooling|stride|padding|U-Net|ResNet|Inception|VGG|encoder|downsampling"
+      "re": "transforme|self.attention|attenzione"
+    },
+    {
+      "id": "reti",
+      "nome": "Reti neurali: training, architetture avanzate (autoencoder, GAN, U-Net, diffusione…)",
+      "studiato": false,
+      "re": "autoencoder|\\bGAN|U-Net|transposed|diffusion|IoU|IntersectionoverUnion|Intersection over|Inception|optimizer|Keras|epoche|Adversarial|dropout|batch norm|\\bFID\\b",
+      "re_opzioni": "clipping|momento|dropout|\\bGAN|Adversarial|Diffusion|U-Net|Inception|batch norm|transposed"
     }
   ]
 }

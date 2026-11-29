@@ -488,7 +488,7 @@ Tipicamente si riserva una ulteriore porzione, il \textbf{test set}, per la valu
     \item \giallo{\texttt{early stopping}: terminare la costruzione dell'albero non appena il miglioramento del modello non è più statisticamente significativo.} Ad esempio, quando il guadagno informativo è inferiore ad una certa soglia, o il numero dei dati relativo al nodo è troppo piccolo.
     \item \texttt{post-pruning}: si sviluppa l'intero albero e quindi si procede a potarlo all'indietro.
     \begin{itemize}
-        \item \giallo{\underline{post-pruning finalizzato alla riduzione dell'errore}: costruire un albero di decisione completo per il training set, quindi ripetere la seguente operazione finché ogni ulteriore pruning non migliora l'accuratezza della predizione:}
+        \item \giallo{\underline{post-pruning} \underline{finalizzato} \underline{alla} \underline{riduzione} \underline{dell'errore}: costruire un albero di decisione completo per il training set, quindi ripetere la seguente operazione finché ogni ulteriore pruning non migliora l'accuratezza della predizione:}
         \begin{enumerate}
             \item per ogni sottoalbero, valutare (sul validation set) l'impatto della sua rimozione sulla accuratezza della classificazione
             \item effettuare (in modo greedy) il pruning del sottoalbero che ottimizza l'accuracy
@@ -709,7 +709,7 @@ dove il denominatore si ottiene marginalizzando (sommando su $Y$) $P(X=x_j) = \s
 \giallo{Date $n$ features booleane, dobbiamo stimare $2^n-1$ parametri.}
 \subsubsection{Uso della distribuzione congiunta}
 \textit{Ricorda: ricaviamo sia marginale/condizionata. Il costo e' direttamente proporzionale al numero di features.}\\
-\giallo{Disponendo della distribuzione congiunta possiamo stimare la probabilità di \textbf{qualunque evento} esprimibile come combinazione logica delle features.}
+\giallo{Disponendo della distribuzione congiunta possiamo stimare la probabilità di \textbf{qualunque} \textbf{evento} esprimibile come combinazione logica delle features.}
 \begin{align*}
     \underbrace{P(E) = \sum_{\text{row} \in E} P(\text{row})}_\text{prob. marginale}
 \end{align*}
@@ -933,7 +933,7 @@ Quindi $\theta=.5$ è leggermente più verosimile di $\theta=.7$.
     \hat{\theta} &= \arg\max_{\theta}\; P(X^n=\alpha_0 \mid \theta) =\\
                  &=  \giallo{\arg\max_{\theta}\; \theta^{\alpha_0}\cdot (1-\theta)^{\alpha_1}}
 \end{align*}
-\giallo{In modo equivalente possiamo cercare il $\theta$ che massimizza il \underline{logaritmo dell'espressione precedente} (log-likelihood)}
+\giallo{In modo equivalente possiamo cercare il $\theta$ che massimizza il \underline{logaritmo} \underline{dell'espressione} \underline{precedente} (log-likelihood)}
 \begin{align*}
     \ln\left(\theta^{\alpha_0}\cdot (1-\theta)^{\alpha_1}\right) = \alpha_0\ln(\theta) + \alpha_1\ln(1-\theta)
 \end{align*}
@@ -1274,7 +1274,7 @@ Analogamente, possiamo passare ai logaritmi e massimizzare
     \boxed{\mathbf{w}^*=\arg\max_{\mathbf{w}}\mathcal{L}(\mathbf{w})}
 \end{align*}
 \vspace{1px}\\
-Quindi, \giallo{utilizziamo dei metodi \hl{iterativi} di ottimizzazione, come la \hl{tecnica del gradiente}}:\\
+Quindi, \giallo{utilizziamo dei metodi \hl{iterativi} di ottimizzazione, come la \hl{tecnica} \hl{del} \hl{gradiente}}:\\
 \vspace{1px}\\
 \begin{minipage}[c]{0.5\textwidth}
 \centering
@@ -1453,7 +1453,7 @@ Quando $z$ è lontano da $0$ la sigmoid è \textbf{satura} (output vicino a $0$ 
 \subsubsection{\giallo{Generative vs discriminative models}}
 \giallo{\textbf{Discriminativi}: i modelli discriminativi sono utilizzati prevalentemente per problemi di classificazione}, dove l'obiettivo consiste nell'apprendere la frontiera (\hl{decision boundary}) che separa le differenti classi.\\
 \vspace{1px}\\
-\giallo{\textbf{Generativi}: i modelli generativi cercano di apprendere la \hl{distribuzione dei dati}. Oltre che ai fini della classificazione, possono essere usati per data generation, data augmentation} (con cautela), \giallo{anomaly detection, trasferimento di contenuto/stile e molte altre applicazioni}.
+\giallo{\textbf{Generativi}: i modelli generativi cercano di apprendere la \hl{distribuzione} \hl{dei} \hl{dati}. Oltre che ai fini della classificazione, possono essere usati per data generation, data augmentation} (con cautela), \giallo{anomaly detection, trasferimento di contenuto/stile e molte altre applicazioni}.
 
 \subsubsection{Modelli generativi e discriminativi (esempio)}
 Problema: stimare $f: X \to Y$ o $P(Y \mid X)$.\\
@@ -1544,7 +1544,7 @@ Tutti i problemi con miriadi di features (immagini, audio, testo, $\dots$).
 Ogni neurone riceve più input e produce un singolo output (che può essere passato come input a molti altri neuroni).
 \vspace{1px}\\
 
-\subsection{Il neurone artificiale}
+\subsection{\giallo{Il neurone artificiale}}
 \begin{center}
 \begin{tikzpicture}[
   nodo/.style={circle, draw, thick, fill=white, minimum size=1.1cm, inner sep=0pt},
@@ -1570,12 +1570,13 @@ Ogni neurone riceve più input e produce un singolo output (che può essere pass
   \node[green!50!black] at (5.2,-2.4) {bias};
 \end{tikzpicture}
 \end{center}
-\textbf{Ogni neurone} (!) implementa un regressore logistico
-\[ \sigma(wx + b) \]
+\giallo{\textbf{Ogni neurone} (!) implementa un regressore logistico}
+\[ \giallo{\sigma(wx + b)} \]
+\textit{\giallo{Un singolo neurone definisce un \textbf{iperpiano}: non può apprendere funzioni non linearmente separabili (es. XOR)}}
 
-\subsection{Funzioni di attivazione}
-La funzione di attivazione è la responsabile dello \hl{scatto} (\textit{threshold triggering}) del neurone.
-\begin{center}
+\subsection{\giallo{Funzioni di attivazione}}
+\giallo{La funzione di attivazione è la responsabile dello \hl{scatto} (\textit{threshold} \textit{triggering}) del neurone (NON E' LINEARE!).
+}\begin{center}
 \begin{minipage}[t]{0.48\linewidth}\centering
 \begin{tikzpicture}
 \begin{axis}[axis lines=middle, width=\linewidth, height=3.4cm, xmin=-4, xmax=4, ymin=-0.2, ymax=1.3, ytick={0,1}, xtick=\empty, ticklabel style={font=\scriptsize}]
@@ -1779,11 +1780,11 @@ Soglia binaria:
 \text{output} = \begin{cases} 1 & \text{se } \sum_i w_i x_i \ge -b \\ 0 & \text{altrimenti} \end{cases} \]
 Il \hl{bias} stabilisce la \textit{posizione} della soglia.
 
-\subsubsection{Iperpiani}
+\subsubsection{\giallo{Iperpiani}}
 L'insieme dei punti
-\[ \sum_i w_i x_i + b = 0 \]
-definisce un \hl{iperpiano} nello spazio delle variabili $x_i$.\\
-\vspace{1px}\\
+\[ \giallo{\sum_i w_i x_i + b = 0} \]
+\giallo{definisce un \hl{iperpiano} nello spazio delle variabili $x_i$.\\
+}\vspace{1px}\\
 Esempio: $-\frac{1}{2}x_1 + x_2 + 1 = 0$ è una \textbf{retta} nello spazio bidimensionale.
 \begin{center}
 \begin{tikzpicture}
@@ -1937,16 +1938,16 @@ Vogliamo ora aggiustare i parametri in modo da \hl{diminuire} la loss corrente. 
 \vspace{1px}\\
 Lo strumento matematico che stabilisce in che direzione aggiornare i parametri è il \hl{gradiente}: un vettore di derivate parziali.
 
-\subsubsection{Backpropagation}
+\subsubsection{\giallo{Backpropagation}}
 Il gradiente viene calcolato \textit{all'indietro}, propagando la loss a tutti i neuroni e alle loro connessioni.\\
 \vspace{1px}\\
 Questo è un \textbf{backward pass} attraverso la rete. L'algoritmo che calcola gli aggiornamenti dei parametri si chiama \hl{algoritmo di backpropagation}.
 \imgfig[0.75]{nn_backprop.png}
 
-\subsection{L'algoritmo di Backpropagation (e i suoi problemi)}
+\subsection{\giallo{L'algoritmo di Backpropagation} (e i suoi problemi)}
 \subsubsection{Calcolo del gradiente}
-Una rete neurale calcola una funzione complessa, composizione di molti livelli. Come calcoliamo il gradiente rispetto a uno specifico parametro (peso) della rete?\\
-\vspace{1px}\\
+\giallo{Una rete neurale calcola una funzione complessa, composizione di molti livelli. Come calcoliamo il gradiente rispetto a uno specifico parametro (peso) della rete?\\
+}\vspace{1px}\\
 Serve la \hl{regola della catena} (\textit{chain rule}) per le derivate.
 
 \subsubsection{La regola della catena}
@@ -2023,7 +2024,7 @@ Osserviamo le derivate di un paio di funzioni di attivazione.
 {\small \textcolor{blue}{blu}: funzione; \textcolor{green!60!black}{verde}: derivata.}\\
 Osserviamo la forma \hl{piatta} di $\sigma'(x)$, sempre \textbf{sotto $0.25$}. La derivata della ReLU invece vale $1$ per $x>0$.
 
-\subsubsection{Il problema del vanishing gradient (conseguenze)}
+\subsubsection{Il problema del \giallo{vanishing gradient} (conseguenze)}
 Se si usa sistematicamente la sigmoid come funzione di attivazione in tutti i livelli di una rete profonda, il gradiente conterrà molti fattori inferiori a $0.25$, risultando in un valore \hl{molto piccolo}.\\
 \vspace{1px}\\
 Se il gradiente è vicino a zero, \textcolor{red}{l'apprendimento è impossibile}.\\
@@ -2033,7 +2034,7 @@ Questo è noto come \textbf{vanishing gradient problem}.
 \subsubsection{Un po' di storia}
 Il vanishing gradient ha bloccato il progresso sulle reti neurali per quasi \hl{15 anni} (1990-2005).\\
 \vspace{1px}\\
-È stato aggirato dapprima con il \textbf{pre-training} della rete (ad esempio con le Boltzmann Machines) e poi con l'introduzione di nuove funzioni di attivazione, come le \textbf{ReLU}, che hanno reso obsoleto il pre-training.\\
+\giallo{È stato aggirato} dapprima con il \textbf{pre-training} della rete (ad esempio con le Boltzmann Machines) e poi con l'introduzione di nuove funzioni di attivazione, come le \giallo{\textbf{ReLU}, che hanno reso obsoleto il pre-training.}\\
 \vspace{1px}\\
 Anche le \textit{skip-connection} e la \textit{residualità} migliorano la propagazione all'indietro dei gradienti (ne parleremo nelle prossime lezioni).
 
@@ -2425,8 +2426,8 @@ Doppio vantaggio:
 \item dà una certa \textbf{tolleranza alle traslazioni}: se il pattern si sposta di poco dentro la finestra, il massimo non cambia.
 \end{itemize}
 
-\subsubsection{ResNet e residualità}
-Invece di apprendere una funzione $\mathcal{F}(x)$, si cerca di apprendere $\mathcal{F}(x) + x$: l'input viene sommato all'output del blocco tramite una \textbf{shortcut} (skip connection, identità).
+\subsubsection{\giallo{ResNet e residualità}}
+\giallo{Invece di apprendere una funzione $\mathcal{F}(x)$, si cerca di apprendere $\mathcal{F}(x) + x$}: l'input viene sommato all'output del blocco tramite una \textbf{shortcut} (skip connection, identità).
 \imgfig[0.45]{s4_residual_block.png}
 Tipicamente si aggiunge una connessione residua ogni \textbf{2--3 layer}. \textbf{ResNet} è un esempio di architettura di questo tipo. Nella figura: VGG-19, una rete ``plain'' a 34 layer e la ResNet a 34 layer, identica alla plain ma con le shortcut (le frecce curve; tratteggiate dove cambia la dimensione).
 \imgfig[0.4]{s4_resnet_confronto.png}
@@ -2434,7 +2435,181 @@ Tipicamente si aggiunge una connessione residua ogni \textbf{2--3 layer}. \textb
 \paragraph{Perché la residualità funziona?}
 \begin{itemize}
 \item Vede il calcolo come un \hl{raffinamento progressivo} verso la soluzione: ogni blocco residuo migliora il segnale $x$ con una correzione $\Delta(x)$ (se non serve correggere, basta imparare $\Delta \approx 0$, cioè l'identità).
-\item Le skip connection permettono una \hl{migliore backpropagation dei gradienti}: il gradiente scorre direttamente lungo la shortcut, quindi sono una tecnica efficace contro il \textbf{vanishing gradient problem}.
+\item \giallo{Le skip connection permettono una \hl{migliore} \hl{backpropagation} \hl{dei} \hl{gradienti}: il gradiente scorre direttamente lungo la shortcut, quindi sono una tecnica efficace contro il \textbf{vanishing} \textbf{gradient} \textbf{problem}.
+}\end{itemize}
+
+% =============================================================================
+\section{LSTM}
+% =============================================================================
+\subsection{Modellare sequenze}
+Problemi tipici:
+\begin{itemize}
+\item \textbf{Trasformare una sequenza di input in una sequenza di output} (eventualmente in un dominio diverso): traduzione tra lingue, riconoscimento vocale/sonoro, \dots
+\item \textbf{Predire il prossimo termine di una sequenza}: l'output target è la sequenza di input \hl{spostata in avanti di 1 passo}. Rende sfumata la distinzione tra apprendimento supervisionato e non supervisionato (le etichette sono i dati stessi).
+\item \textbf{Predire un risultato da una sequenza temporale di stati}: tipico del Reinforcement Learning e della robotica.
+\end{itemize}
+
+\subsection{Approccio memoryless}
+L'output viene calcolato a partire da un \hl{numero fisso} di elementi della sequenza di input (una finestra sugli ultimi $k$ elementi).
+\imgfig[0.6]{s5_memoryless.png}
+Usato ad esempio in:
+\begin{itemize}
+\item il (primo) modello predittivo del linguaggio naturale di \textbf{Bengio};
+\item il \textbf{Q-learning} per i giochi Atari (input = ultimi frame).
+\end{itemize}
+\textbf{Problema}: è difficile gestire \hl{dipendenze a lungo termine}, perché tutto ciò che sta fuori dalla finestra è perso.
+
+\subsubsection{Problemi semplici che richiedono memoria}
+\begin{itemize}
+\item \textbf{Somma aritmetica} (in binario): si procede da destra verso sinistra, e a ogni passo bisogna ricordare il \textbf{riporto} della cifra precedente.
+\[
+\begin{array}{r@{\;}cccccccc}
+ & \dots & 1&1&0&1&1&1&1\\
++& \dots & 0&1&1&1&0&1&0\\
+\hline
+ & \dots & 0&1&0&1&0&0&1
+\end{array}
+\]
+\item \textbf{T-maze}: l'agente parte dall'inizio del corridoio, dove vede un'indicazione; arrivato in fondo deve scegliere se andare su (\checkmark) o giù ($\times$) in base a quell'indicazione, vista \hl{molti passi prima}.
+\imgfig[0.5]{s5_tmaze.png}
+\end{itemize}
+
+\subsection{Long-Short Term Memory (LSTM)}
+Basato in gran parte sul blog di \textbf{Colah} (\textit{Understanding LSTM Networks}).\\
+\vspace{1px}\\
+\textbf{Obiettivo}: trovare un layer RNN \textbf{di base} che sia \hl{semplice}, \hl{flessibile}, \hl{efficace} e \hl{modulare}.
+
+\subsubsection{Unrolling delle reti ricorrenti}
+Nel seguito le RNN sono disegnate quasi sempre in forma \textbf{srotolata} (unrolled): la stessa cella $A$ (con gli \textbf{stessi pesi}) viene replicata per ogni passo temporale.
+\imgfig[0.75]{s5_rnn_unrolled.png}
+Un collegamento in avanti tra due unità va inteso come una \hl{connessione ricorrente} (un loop della cella su sé stessa).
+
+\subsubsection{Una RNN semplice}
+Il contenuto della cella di memoria $C_t$ e l'input $x_t$ vengono combinati tramite una semplice rete neurale (un layer con $\tanh$) per produrre l'output $h_t$, che \textbf{coincide} con il nuovo contenuto della cella $C_{t+1}$.
+\imgfig[0.65]{s5_rnn_semplice.png}
+\textbf{Perché $C_{t+1} = h_t$?} Così la memoria viene completamente riscritta a ogni passo. È meglio cercare di \hl{preservare} la cella di memoria, lasciando che sia la rete a \hl{imparare come} e \hl{quando} aggiornarla. Questa è l'idea della LSTM.
+
+\subsection{Struttura generale di una LSTM}
+\imgfig[0.75]{s5_lstm_struttura.png}
+\imgfig[0.55]{s5_lstm_legenda.png}
+Legenda: rettangolo giallo = layer di rete neurale (con pesi appresi), cerchio rosa = operazione puntuale (elemento per elemento), freccia = trasferimento di un vettore, frecce che si uniscono = concatenazione, frecce che si separano = copia.\\
+\vspace{1px}\\
+Rispetto alla RNN semplice ci sono \textbf{due linee} che passano da una cella all'altra:
+\begin{itemize}
+\item in alto la \textbf{C-line}: lo stato della cella $C_t$ (la memoria vera e propria);
+\item in basso l'output $h_t$ (detto anche hidden state), che viene anche passato al passo successivo.
+\end{itemize}
+
+\subsection{C-line e gate}
+\itemimg[0.6]{%
+La LSTM è in grado di \textbf{rimuovere} o \textbf{aggiungere} informazione allo stato della cella, in modo regolato da opportuni \hl{gate}.\\
+\vspace{1px}\\
+La C-line attraversa la cella subendo solo \textbf{interazioni lineari} (un prodotto e una somma): l'informazione può scorrere lungo di essa quasi invariata.\\
+\vspace{1px}\\
+I \textbf{gate} servono a far passare l'informazione in modo opzionale: il prodotto (puntuale) con l'uscita di un layer \textbf{sigmoide} simula una \hl{maschera booleana} (valori vicini a 0 = blocca, vicini a 1 = lascia passare).%
+}{s5_gate.png}
+\imgfig[0.5]{s5_cline.png}
+Nelle formule seguenti $[h_{t-1}, x_t]$ indica la \textbf{concatenazione} dell'output precedente con l'input corrente, e $*$ il prodotto \textbf{elemento per elemento}.
+
+\subsubsection{Forget gate}
+\imgfig[0.45]{s5_forget_gate.png}
+\[
+f_t = \sigma\left(W_f\cdot[h_{t-1}, x_t] + b_f\right)
+\]
+Il \hl{forget gate} decide quale parte della cella di memoria \textbf{preservare} (e quindi quale dimenticare).
+
+\subsubsection{Update gate (input gate)}
+\imgfig[0.45]{s5_input_gate.png}
+\[
+i_t = \sigma\left(W_i\cdot[h_{t-1}, x_t] + b_i\right)
+\qquad
+\tilde{C}_t = \tanh\left(W_C\cdot[h_{t-1}, x_t] + b_C\right)
+\]
+\begin{itemize}
+\item L'\hl{input gate} $i_t$ decide quale parte dell'input preservare.
+\item Il layer $\tanh$ crea un vettore di nuovi \textbf{valori candidati} $\tilde{C}_t$ da aggiungere allo stato.
+\end{itemize}
+
+\subsubsection{Aggiornamento della cella}
+\imgfig[0.45]{s5_cell_update.png}
+\[
+\boxed{\;C_t = f_t * C_{t-1} + i_t * \tilde{C}_t\;}
+\]
+Si moltiplica il vecchio stato per la maschera booleana $f_t$ (si dimentica ciò che va dimenticato), poi si aggiunge $i_t * \tilde{C}_t$ (i nuovi candidati, filtrati dall'input gate).
+
+\subsubsection{Output gate}
+\imgfig[0.45]{s5_output_gate.png}
+\[
+o_t = \sigma\left(W_o\cdot[h_{t-1}, x_t] + b_o\right)
+\qquad
+h_t = o_t * \tanh(C_t)
+\]
+L'output $h_t$ è una versione \hl{filtrata} del contenuto della cella:
+\begin{itemize}
+\item l'\hl{output gate} $o_t$ decide quali parti dello stato della cella mandare in output;
+\item il $\tanh$ serve a \textbf{rinormalizzare} i valori nell'intervallo $[-1, 1]$.
+\end{itemize}
+
+\subsubsection{Riassunto delle equazioni}
+\[
+\begin{aligned}
+f_t &= \sigma\left(W_f\cdot[h_{t-1}, x_t] + b_f\right) && \text{forget gate}\\
+i_t &= \sigma\left(W_i\cdot[h_{t-1}, x_t] + b_i\right) && \text{input gate}\\
+\tilde{C}_t &= \tanh\left(W_C\cdot[h_{t-1}, x_t] + b_C\right) && \text{candidati}\\
+o_t &= \sigma\left(W_o\cdot[h_{t-1}, x_t] + b_o\right) && \text{output gate}\\
+C_t &= f_t * C_{t-1} + i_t * \tilde{C}_t && \text{nuovo stato}\\
+h_t &= o_t * \tanh(C_t) && \text{output}
+\end{aligned}
+\]
+Ci sono quindi \textbf{4 layer} con pesi appresi ($f$, $i$, $\tilde{C}$, $o$), tutti con lo stesso input $[h_{t-1}, x_t]$.
+
+\subsection{Molte varianti}
+Esistono molte varianti della LSTM (es. le \textbf{GRU}). Bibliografia essenziale:
+\begin{itemize}
+\item S.\ Hochreiter, J.\ Schmidhuber, \textit{Long short-term memory}, Neural Computation, 1997 (articolo originale).
+\item F.A.\ Gers, J.\ Schmidhuber, F.\ Cummins, \textit{Learning to Forget: Continual Prediction with LSTM}, Neural Computation, 2000 (introduce il forget gate).
+\item F.A.\ Gers, J.\ Schmidhuber, \textit{LSTM recurrent networks learn simple context-free and context-sensitive languages}, IEEE Trans.\ on Neural Networks, 2001.
+\item J.\ Chung, C.\ Gulcehre, K.\ Cho, Y.\ Bengio, \textit{Empirical Evaluation of Gated Recurrent Neural Networks on Sequence Modeling}, arXiv:1412.3555, 2014.
+\end{itemize}
+
+\subsection{Sinossi del layer LSTM}
+\begin{center}
+\begin{tabular}{|l|c|}
+\hline
+input dim & $(\mathit{Steps}, C)$\\
+spec & \texttt{LSTM(units=M)}\\
+output dim & $(\mathit{Steps}, M)$\\
+parametri & $4M(C+M+1)$\\
+\hline
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item Se \texttt{return\_sequences=False}, l'output ha dimensione $M$ (solo l'\textbf{ultimo} elemento della sequenza).
+\item Se \texttt{return\_state=True}, il layer restituisce anche una coppia aggiuntiva di vettori di dimensione $M$, $M$ (ultimo stato interno e ultimo output).
+\end{itemize}
+\textbf{Da dove viene $4M(C+M+1)$?} Ognuno dei 4 layer ($f$, $i$, $\tilde{C}$, $o$) riceve $[h_{t-1}, x_t]$, di dimensione $M + C$, e produce $M$ valori: ha quindi $M(C+M)$ pesi più $M$ bias, cioè $M(C+M+1)$. Moltiplicando per 4 si ottiene il totale. Come nelle convoluzioni, il numero di parametri \textbf{non dipende} dalla lunghezza della sequenza (i pesi sono condivisi tra i passi).\\
+\vspace{1px}\\
+\textbf{Esempio}: input con $C=10$ feature, \texttt{LSTM(units=32)} $\Rightarrow 4\cdot32\cdot(10+32+1) = 5504$ parametri.
+
+\subsection{Una semplice applicazione: sequence-to-sequence}
+Riferimento: \textit{A ten-minute introduction to sequence-to-sequence learning in Keras}.
+\imgfig[0.75]{s5_seq2seq.png}
+Traduzione automatica con due LSTM:
+\begin{itemize}
+\item l'\textbf{encoder} legge la frase di input (dopo un layer di embedding) e la riassume nel suo stato finale $S$;
+\item il \textbf{decoder} parte dallo stato $S$ e genera la traduzione una parola alla volta: a ogni passo riceve in input la parola precedente (si parte da un token \texttt{NULL}/inizio) e un layer softmax predice la parola successiva.
+\end{itemize}
+
+\subsection{Tipi di problemi ricorrenti}
+Dal blog \textit{The Unreasonable Effectiveness of Recurrent Neural Networks} (Karpathy).
+\imgfig[0.8]{s5_rnn_tipi.png}
+(rosso = input, verde = stato ricorrente, blu = output)
+\begin{itemize}
+\item \textbf{one to one}: nessuna ricorrenza (rete classica);
+\item \textbf{one to many}: es.\ generazione di didascalie (immagine $\to$ frase);
+\item \textbf{many to one}: es.\ sentiment analysis (frase $\to$ etichetta);
+\item \textbf{many to many (asincrono)}: es.\ traduzione (prima si legge tutto l'input, poi si genera l'output);
+\item \textbf{many to many (sincrono)}: es.\ elaborazione video frame per frame (un output per ogni input).
 \end{itemize}
 
 \end{document}
